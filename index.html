@@ -44,7 +44,7 @@ body{background:radial-gradient(ellipse at 75% 0%,#1c1432 0%,#0a0712 45%,#08060d
 @keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
 @keyframes avatarPulse{0%,100%{box-shadow:0 16px 40px #000a,0 0 0 4px rgba(167,139,250,.07),0 0 26px rgba(167,139,250,.14)}50%{box-shadow:0 16px 40px #000a,0 0 0 6px rgba(167,139,250,.18),0 0 58px rgba(167,139,250,.45)}}
 @media(prefers-reduced-motion:reduce){.hero::before,.petal,.sweep,.hero-name,.avatar{animation:none}.chip:hover,.social:hover{transform:none}}
-@media(max-width:720px){.hero{min-height:0;gap:22px}.hero-tag-pill{top:12px;right:12px;font-size:10px}}
+@media(max-width:720px){.hero{min-height:0;gap:22px;flex-direction:column;text-align:center;padding:52px 22px 28px}.hero-tag-pill{top:12px;right:12px;font-size:10px}.chips{justify-content:center}}
 </style></head>
 <body><div class="glow" aria-hidden="true"></div><div class="wrap">
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
