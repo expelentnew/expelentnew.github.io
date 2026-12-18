@@ -36,7 +36,7 @@ body{background:radial-gradient(ellipse at 75% 0%,#1c1432 0%,#0a0712 45%,#08060d
 .petal:nth-child(3n){width:15px;height:10px;border-radius:10px 2px 10px 2px;background:linear-gradient(135deg,#fbeaff,#c9a6ff)}
 .sweep{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.13) 50%,transparent 62%);transform:translateX(-130%);animation:sweep 9s ease-in-out infinite}
 /* Projects page header banner (animated background: banner2.mp4 next to index.html) */
-.banner-sm{position:relative;overflow:hidden;isolation:isolate;border:1px solid #2f2547;border-radius:14px;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 22px;background:#0e0a18}
+.banner-sm{position:relative;overflow:hidden;isolation:isolate;border:1px solid #2f2547;border-radius:14px;min-height:104px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 22px;background:linear-gradient(115deg,#1d1533,#120c22 45%,#1a1030 70%,#120c22);background-size:220% 100%;animation:bannerShift 14s ease-in-out infinite alternate}
 .banner-sm .banner-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
 .banner-sm .banner-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,6,13,.88) 0%,rgba(8,6,13,.55) 45%,rgba(8,6,13,.2) 100%)}
 .banner-sm .label{margin:0}
@@ -55,7 +55,9 @@ body{background:radial-gradient(ellipse at 75% 0%,#1c1432 0%,#0a0712 45%,#08060d
 .p-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
 .p-body .stack{margin-top:4px}
 .p-tag{font:10.5px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#b9a6ff}
-@media(max-width:720px){.p-card.full .p-cover{aspect-ratio:16/9}.p-body{padding:18px 18px 22px}}@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(2%,-2%)}}
+@media(max-width:720px){.p-card.full .p-cover{aspect-ratio:16/9}.p-body{padding:18px 18px 22px}}@keyframes bannerShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){.banner-sm{animation:none}}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(2%,-2%)}}
 @keyframes fall{0%{transform:translate3d(0,-40px,0) rotate(0deg);opacity:0}8%{opacity:.9}80%{opacity:.75}100%{transform:translate3d(-80px,440px,0) rotate(340deg);opacity:0}}
 @keyframes sweep{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 @keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-20% 0}}
