@@ -202,7 +202,6 @@ document.querySelectorAll('[data-sheet]').forEach(function(b){b.addEventListener
 document.getElementById('sheetClose').addEventListener('click',closeSheet);
 backdrop.addEventListener('click',closeSheet);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.body.classList.contains('sheet-open'))closeSheet()});
-})();
 // Live FunPay stats. A browser cannot read funpay.com directly (CORS), so the page reads a small JSON
 // file, funpay-stats.json, that funpay-stats.py refreshes on a schedule (see README-FUNPAY).
 var FP_JSON='funpay-stats.json',FP_MS=60000;
