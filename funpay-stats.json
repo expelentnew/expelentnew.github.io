@@ -1,0 +1,81 @@
+{
+  "rating": 4.7,
+  "reviews": 77,
+  "orders": null,
+  "reviews_list": [
+    {
+      "stars": 5,
+      "text": "четко",
+      "who": "Brawl Stars, 400 ₽",
+      "when": "Месяц назад"
+    },
+    {
+      "stars": 1,
+      "text": "рассказал что все знают",
+      "who": "Arizona RP, 800 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "быстро",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "Чотенко",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "Good",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "Отлично",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "гуд, чуть долговато но ничо",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 4,
+      "text": "Быстро не делает.",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "все супер",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "Огромное спасибо за ваш отзыв!⁡",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "красавчик",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    },
+    {
+      "stars": 5,
+      "text": "все чётко пришло)",
+      "who": "Telegram, 20 ₽",
+      "when": "2 месяца назад"
+    }
+  ],
+  "updated_at": "2026-12-20T17:57:28+00:00",
+  "source": "https://funpay.com/users/19544310/"
+}

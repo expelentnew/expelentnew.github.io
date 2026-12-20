@@ -117,13 +117,42 @@ body.sheet-open{overflow:hidden}
 .sheet[hidden]{display:none}
 @media(min-width:721px){.sheet{left:auto;right:24px;transform:translate(0,110%)}.sheet-open .sheet{transform:translate(0,0)}}
 @media(max-width:720px){.sheet{padding:8px 16px 24px}.sheet h3{font-size:20px}}
+/* Page transitions */
+.page:not([hidden]){animation:pageIn .34s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Boot screen */
+#boot{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#08060d;transition:opacity .5s,visibility .5s}
+#boot.done{opacity:0;visibility:hidden}
+.boot-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
+.boot-logo{font-size:36px;font-weight:800;letter-spacing:-.05em;background:linear-gradient(100deg,#fff,#c4b5fd 60%,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s ease-in-out infinite}
+.boot-bar{width:210px;height:4px;border-radius:99px;background:#1b1528;overflow:hidden}
+.boot-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c5cff,#a78bfa,#5eead4);border-radius:inherit;transition:width .2s}
+/* Reviews carousel */
+.reviews{position:relative;margin-top:20px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#100c1a;padding:16px 0 18px}
+.reviews::before,.reviews::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.reviews::before{left:0;background:linear-gradient(90deg,#100c1a,transparent)}
+.reviews::after{right:0;background:linear-gradient(270deg,#100c1a,transparent)}
+.reviews-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px 12px}
+.rev-all{font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#b9a6ff;text-decoration:none}
+.rev-all:hover{color:#e2d9ff}
+.rev-track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+.reviews:hover .rev-track{animation-play-state:paused}
+.rev-group{display:flex;gap:14px;padding-right:14px}
+.rev{width:280px;flex:none;background:#191327;border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.rev-stars{color:#f7b955;font-size:13px;letter-spacing:2px}
+.rev p{font-size:13.5px;color:#cfc8e2;line-height:1.5}
+.rev-meta{display:flex;justify-content:space-between;gap:10px;font:11px/1.4 ui-monospace,Consolas,monospace;color:#8f87a8}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:720px){.rev{width:230px}}
+@media(prefers-reduced-motion:reduce){.page:not([hidden]){animation:none}.rev-track{animation:none;overflow-x:auto}.boot-logo{animation:none}}
 </style></head>
-<body><div class="glow" aria-hidden="true"></div><div class="wrap">
+<body><div id="boot" aria-hidden="true"><div class="boot-inner"><span class="boot-logo">expelentnew</span><div class="boot-bar"><i id="bootBar"></i></div></div></div><div class="glow" aria-hidden="true"></div><div class="wrap">
 <nav class="nav" aria-label="Main navigation"><div class="nav-inner"><a href="#home" data-i18n="nav.home">Home</a><a href="#projects" data-i18n="nav.projects">Projects</a><a href="#contact" data-i18n="nav.contact">Contact</a><button class="lang" id="langBtn" type="button" aria-label="Switch language">RU</button></div></nav>
 <main>
 <section class="page" id="home" aria-labelledby="home-title">
 <div class="hero"><img class="avatar" src="i.webp" width="104" height="104" alt="expelentnew's avatar"><div class="hero-info"><h1 class="hero-name" id="home-title">expelentnew</h1><div class="hero-tag" data-i18n="hero.tag">Young cheat developer</div><div class="chips"><span class="chip" data-i18n="hero.chip1">Development</span><span class="chip" data-i18n="hero.chip2">Projects</span></div></div><div class="petals" aria-hidden="true"><i class="petal" style="left:4%;animation-delay:-1s;animation-duration:13s"></i><i class="petal" style="left:12%;animation-delay:-6.5s;animation-duration:11s"></i><i class="petal" style="left:19%;animation-delay:-3.2s;animation-duration:15s"></i><i class="petal" style="left:27%;animation-delay:-9s;animation-duration:12s"></i><i class="petal" style="left:34%;animation-delay:-5s;animation-duration:14s"></i><i class="petal" style="left:42%;animation-delay:-11s;animation-duration:10s"></i><i class="petal" style="left:50%;animation-delay:-2s;animation-duration:16s"></i><i class="petal" style="left:57%;animation-delay:-7.8s;animation-duration:12s"></i><i class="petal" style="left:64%;animation-delay:-4.4s;animation-duration:13.5s"></i><i class="petal" style="left:71%;animation-delay:-10.2s;animation-duration:11.5s"></i><i class="petal" style="left:79%;animation-delay:-.5s;animation-duration:15.5s"></i><i class="petal" style="left:86%;animation-delay:-8.4s;animation-duration:12.5s"></i><i class="petal" style="left:93%;animation-delay:-5.8s;animation-duration:14.5s"></i><i class="petal" style="left:97%;animation-delay:-12s;animation-duration:10.5s"></i></div><div class="sweep" aria-hidden="true"></div></div>
-<div class="grid"><div class="card"><span class="label">// about</span><p data-i18n="about.text">Young cheat developer. I build bots, game tooling and small web projects.</p><div class="stack"><span class="chip">Python</span><span class="chip">Lua</span><span class="chip">LuaC</span><span class="chip">HTML/CSS/JS</span></div></div><div class="card"><span class="label">// profile</span><div class="meta-row"><span class="meta-key">username</span><span>expelentnew</span></div><div class="meta-row"><span class="meta-key">telegram</span><span>@dituxo</span></div><div class="meta-row"><span class="meta-key">discord</span><span>expelentnew</span></div><div class="meta-row"><span class="meta-key"><svg class="meta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.75 2 3 8.5h3.25v6.5h5V8.5H14.5z"/><path d="M15.25 22 21 15.5h-3.25V9h-5v6.5H9.5z"/></svg>funpay</span><a href="https://funpay.com/users/19544310/" target="_blank" rel="noopener noreferrer">shuvalz</a></div><div class="fp-live" id="fpLive" aria-live="polite"><div class="fp-stat"><span class="v" data-fp="rating">4.7 / 5</span><span class="k" data-i18n="fp.rating">rating</span></div><div class="fp-stat"><span class="v" data-fp="reviews">77</span><span class="k" data-i18n="fp.reviews">reviews</span></div><span class="fp-status" data-fp="status" data-i18n="fp.status">FunPay · shuvalz</span></div></div></div></section>
+<div class="grid"><div class="card"><span class="label">// about</span><p data-i18n="about.text">Young cheat developer. I build bots, game tooling and small web projects.</p><div class="stack"><span class="chip">Python</span><span class="chip">Lua</span><span class="chip">LuaC</span><span class="chip">HTML/CSS/JS</span></div></div><div class="card"><span class="label">// profile</span><div class="meta-row"><span class="meta-key">username</span><span>expelentnew</span></div><div class="meta-row"><span class="meta-key">telegram</span><span>@dituxo</span></div><div class="meta-row"><span class="meta-key">discord</span><span>expelentnew</span></div><div class="meta-row"><span class="meta-key"><svg class="meta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.75 2 3 8.5h3.25v6.5h5V8.5H14.5z"/><path d="M15.25 22 21 15.5h-3.25V9h-5v6.5H9.5z"/></svg>funpay</span><a href="https://funpay.com/users/19544310/" target="_blank" rel="noopener noreferrer">shuvalz</a></div><div class="fp-live" id="fpLive" aria-live="polite"><div class="fp-stat"><span class="v" data-fp="rating">4.7 / 5</span><span class="k" data-i18n="fp.rating">rating</span></div><div class="fp-stat"><span class="v" data-fp="reviews">77</span><span class="k" data-i18n="fp.reviews">reviews</span></div><span class="fp-status" data-fp="status" data-i18n="fp.status">FunPay · shuvalz</span></div></div></div>
+<div class="reviews" aria-labelledby="revLabel" hidden><div class="reviews-head"><span class="label" id="revLabel" style="margin:0">// reviews</span><a class="rev-all" href="https://funpay.com/users/19544310/" target="_blank" rel="noopener noreferrer" data-i18n="rev.all">All reviews on FunPay</a></div><div class="rev-track" id="revTrack"><div class="rev-group" id="revGroup"></div></div></div></section>
 
 <section class="page" id="projects" aria-labelledby="projects-title" hidden>
 <div class="banner-sm"><video class="banner-media" src="banner2.mp4" autoplay muted loop playsinline preload="auto" poster="banner2.jpg" aria-hidden="true" onerror="this.remove()"></video><div class="banner-shade" aria-hidden="true"></div><span class="label">// portfolio</span><h2 id="projects-title" data-i18n="projects.title">Projects</h2><span class="sub" data-i18n="projects.sub">bots · games · web</span></div>
@@ -154,8 +183,8 @@ var avatar=document.querySelector('.avatar');function hideAvatar(){avatar.style.
 var glow=document.querySelector('.glow');if(window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches){window.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='1'});document.addEventListener('pointerleave',function(){glow.style.opacity='0'})}
 // Language switch (EN/RU)
 var I18N={
- en:{"nav.home":"Home","nav.projects":"Projects","nav.contact":"Contact","hero.tag":"Young cheat developer","hero.chip1":"Development","hero.chip2":"Projects","about.text":"Young cheat developer. I build bots, game tooling and small web projects.","fp.rating":"rating","fp.reviews":"reviews","fp.status":"FunPay · shuvalz","projects.title":"Projects","projects.sub":"bots · games · web","p1.tag":"// clicker · for Arizona RP","p1.short":"Automatic clicker for Arizona RP: flexible settings, detailed statistics and stable work.","p2.tag":"// bot · for Arizona RP","p2.short":"Bot for the Arizona RP quarry: fast start, convenient features and safe use.","p3.tag":"// autolot · for Arizona RP","p3.short":"Mining automation for Arizona RP: digs and gathers resources by itself.","contact.title":"Contact","contact.copy":"For project inquiries, reach me on Telegram, Discord or FunPay.","more":"More"},
- ru:{"nav.home":"Главная","nav.projects":"Проекты","nav.contact":"Контакты","hero.tag":"Молодой читер-разработчик","hero.chip1":"Разработка","hero.chip2":"Проекты","about.text":"Молодой читер-разработчик. Пишу ботов, инструменты для игр и небольшие веб-проекты.","fp.rating":"рейтинг","fp.reviews":"отзывы","fp.status":"FunPay · shuvalz","projects.title":"Проекты","projects.sub":"боты · игры · веб","p1.tag":"// кликер · для Arizona RP","p1.short":"Автокликер для Arizona RP: гибкие настройки, подробная статистика и стабильная работа.","p2.tag":"// бот · для Arizona RP","p2.short":"Бот для шахты Arizona RP: быстрый старт, удобные функции и безопасное использование.","p3.tag":"// автолот · для Arizona RP","p3.short":"Автоматизация добычи в Arizona RP: сам копает и собирает ресурсы.","contact.title":"Контакты","contact.copy":"По вопросам проектов пиши мне в Telegram, Discord или FunPay.","more":"Подробнее"}
+ en:{"nav.home":"Home","nav.projects":"Projects","nav.contact":"Contact","hero.tag":"Young cheat developer","hero.chip1":"Development","hero.chip2":"Projects","about.text":"Young cheat developer. I build bots, game tooling and small web projects.","fp.rating":"rating","fp.reviews":"reviews","fp.status":"FunPay · shuvalz","projects.title":"Projects","projects.sub":"bots · games · web","p1.tag":"// clicker · for Arizona RP","p1.short":"Automatic clicker for Arizona RP: flexible settings, detailed statistics and stable work.","p2.tag":"// bot · for Arizona RP","p2.short":"Bot for the Arizona RP quarry: fast start, convenient features and safe use.","p3.tag":"// autolot · for Arizona RP","p3.short":"Mining automation for Arizona RP: digs and gathers resources by itself.","contact.title":"Contact","contact.copy":"For project inquiries, reach me on Telegram, Discord or FunPay.","more":"More","rev.all":"All reviews on FunPay"},
+ ru:{"nav.home":"Главная","nav.projects":"Проекты","nav.contact":"Контакты","hero.tag":"Молодой читер-разработчик","hero.chip1":"Разработка","hero.chip2":"Проекты","about.text":"Молодой читер-разработчик. Пишу ботов, инструменты для игр и небольшие веб-проекты.","fp.rating":"рейтинг","fp.reviews":"отзывы","fp.status":"FunPay · shuvalz","projects.title":"Проекты","projects.sub":"боты · игры · веб","p1.tag":"// кликер · для Arizona RP","p1.short":"Автокликер для Arizona RP: гибкие настройки, подробная статистика и стабильная работа.","p2.tag":"// бот · для Arizona RP","p2.short":"Бот для шахты Arizona RP: быстрый старт, удобные функции и безопасное использование.","p3.tag":"// автолот · для Arizona RP","p3.short":"Автоматизация добычи в Arizona RP: сам копает и собирает ресурсы.","contact.title":"Контакты","contact.copy":"По вопросам проектов пиши мне в Telegram, Discord или FunPay.","more":"Подробнее","rev.all":"Все отзывы на FunPay"}
 };
 var langs=['en','ru'];
 var store={get:function(){try{return localStorage.getItem('lang')}catch(e){return null}},set:function(v){try{localStorage.setItem('lang',v)}catch(e){}}};
@@ -213,7 +242,32 @@ function fpLoad(){fetch(FP_JSON+'?t='+Date.now(),{cache:'no-store'}).then(functi
  fpSet('reviews',d.reviews!=null?d.reviews.toLocaleString('en-US'):'n/a');
  var when=d.updated_at?new Date(d.updated_at).toLocaleString():'';
  fpSet('status','Live from FunPay'+(when?' · updated '+when:''));
+ renderReviews(d.reviews_list);
 }).catch(function(){fpSet('status','FunPay · shuvalz')})}
 fpLoad();setInterval(fpLoad,FP_MS);
+// Reviews carousel: real reviews come from funpay-stats.json (reviews_list), refreshed by funpay-stats.py
+function revStars(n){var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'☆';return s}
+function renderReviews(list){
+ var wrap=document.querySelector('.reviews');if(!wrap)return;
+ var g=document.getElementById('revGroup');g.innerHTML='';
+ if(!list||!list.length){wrap.hidden=true;return}
+ wrap.hidden=false;
+ list.forEach(function(r){
+  var d=document.createElement('article');d.className='rev';
+  var t=typeof r.text==='object'?(r.text[lang]||r.text.en):(r.text||'');
+  d.innerHTML=(r.stars?'<div class="rev-stars">'+revStars(r.stars)+'</div>':'')+'<p></p><div class="rev-meta"><span></span><span></span></div>';
+  d.querySelector('p').textContent=t;d.querySelectorAll('.rev-meta span')[0].textContent=r.who||'FunPay';d.querySelectorAll('.rev-meta span')[1].textContent=r.when||'';
+  g.appendChild(d);
+ });
+ // duplicate the group so the marquee loops seamlessly
+ var track=document.getElementById('revTrack');var old=track.querySelectorAll('.rev-group');if(old.length>1)old[1].remove();
+ var clone=g.cloneNode(true);clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');track.appendChild(clone);
+}
+// Page transitions happen through the .pageIn animation on show() (see CSS .page:not([hidden]))
+// Boot screen: fills quickly, then fades out
+var bootBar=document.getElementById('bootBar'),boot=document.getElementById('boot'),p=0;
+var tick=setInterval(function(){p=Math.min(90,p+Math.random()*16);bootBar.style.width=p+'%'},90);
+window.addEventListener('load',function(){clearInterval(tick);bootBar.style.width='100%';setTimeout(function(){boot.classList.add('done')},260)});
+setTimeout(function(){boot.classList.add('done')},2200);
 })();
 </script></body></html>
